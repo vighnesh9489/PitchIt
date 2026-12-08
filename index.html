@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OutfitOS — Stop wondering what to wear.</title>
+    <meta
+      name="description"
+      content="OutfitOS is a digital wardrobe app that organizes your clothes virtually and recommends daily outfits based on occasion, weather, and your personal style."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="top">
+      <div class="container nav-bar">
+        <a href="#top" class="brand" aria-label="OutfitOS Home">
+          <svg
+            class="brand-logo"
+            viewBox="0 0 40 40"
+            width="36"
+            height="36"
+            aria-hidden="true"
+          >
+            <rect width="40" height="40" rx="11" fill="#171614" />
+            <path
+              d="M20 11a3 3 0 0 1 3 3c0 1.4-.9 2.5-2.1 2.9L20 17.2l9.2 5.4c1.1.6 1.8 1.8 1.8 3.1V27a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2v-1.3c0-1.3.7-2.5 1.8-3.1l9.2-5.4v-1.4"
+              fill="none"
+              stroke="#FAF8F5"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+            <circle cx="29" cy="12" r="3" fill="#D95D39" />
+          </svg>
+          <span class="brand-name">OutfitOS</span>
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Toggle navigation menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="primary-nav" id="primary-nav" aria-label="Primary">
+          <a href="#problem">Why OutfitOS</a>
+          <a href="#features">Features</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#pricing" class="nav-cta">Get Started</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="hero-pill">Digital Wardrobe OS</span>
+            <h1>Stop wondering what to wear.</h1>
+            <p class="hero-sub">
+              OutfitOS turns the clothes already hanging in your closet into a smart digital
+              wardrobe—serving daily outfit combinations tailored to your weather, schedule, and
+              personal style.
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary open-waitlist-btn" data-plan="Free">
+                Build My Wardrobe
+              </button>
+              <a href="#how-it-works" class="btn btn-outline">See How It Works</a>
+            </div>
+
+            <div class="hero-trust">
+              <span>Free tier forever at ₹0</span>
+              <span aria-hidden="true">•</span>
+              <span>Zero new shopping required</span>
+              <span aria-hidden="true">•</span>
+              <span>Ready in 5 minutes</span>
+            </div>
+          </div>
+
+          <!-- Interactive Product Preview Mockup -->
+          <aside class="hero-preview" aria-label="Interactive OutfitOS app preview">
+            <div class="preview-header">
+              <div>
+                <span class="preview-kicker">Today's Match</span>
+                <h2 class="preview-title">Morning Outfit Picker</h2>
+              </div>
+              <span class="weather-chip" id="preview-weather">27°C • Sunny</span>
+            </div>
+
+            <div class="preview-tabs" role="tablist" aria-label="Try sample scenarios">
+              <button
+                type="button"
+                class="preview-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-scenario="casual"
+              >
+                Sunny • Casual
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                role="tab"
+                aria-selected="false"
+                data-scenario="rainy"
+              >
+                Rainy • Office
+              </button>
+              <button
+                type="button"
+                class="preview-tab"
+                role="tab"
+                aria-selected="false"
+                data-scenario="evening"
+              >
+                Breezy • Dinner
+              </button>
+            </div>
+
+            <div class="outfit-stack">
+              <div class="outfit-piece">
+                <span class="piece-slot">Top</span>
+                <strong id="preview-top">Oversized White Linen Shirt</strong>
+                <span class="piece-tag" id="preview-top-tag">Worn 6×</span>
+              </div>
+              <div class="outfit-piece">
+                <span class="piece-slot">Bottom</span>
+                <strong id="preview-bottom">Relaxed Olive Chinos</strong>
+                <span class="piece-tag" id="preview-bottom-tag">Breathable</span>
+              </div>
+              <div class="outfit-piece">
+                <span class="piece-slot">Footwear</span>
+                <strong id="preview-shoes">Classic Tan Leather Loafers</strong>
+                <span class="piece-tag" id="preview-shoes-tag">Match 96%</span>
+              </div>
+            </div>
+
+            <p class="preview-note" id="preview-note">
+              Matched for 27°C clear skies and a light college or studio day.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Problem Section -->
+      <section class="section section-tinted" id="problem" aria-labelledby="problem-heading">
+        <div class="container">
+          <div class="section-intro centered">
+            <span class="section-label">The Morning Dilemma</span>
+            <h2 id="problem-heading">A full wardrobe, but nothing to wear?</h2>
+            <p>
+              Most people wear just 20% of their closet 80% of the time—not because they lack
+              clothes, but because pairing items from memory at 8:00 AM is exhausting.
+            </p>
+          </div>
+
+          <div class="problem-grid">
+            <article class="problem-card">
+              <span class="problem-stat">17 min</span>
+              <h3>Lost every morning</h3>
+              <p>
+                Staring at hangers, trying on three shirts, and leaving half your wardrobe unfolded on
+                the bed before rushing out the door.
+              </p>
+            </article>
+
+            <article class="problem-card">
+              <span class="problem-stat">60%+</span>
+              <h3>Forgotten items</h3>
+              <p>
+                Great jackets, trousers, and shoes sit buried at the back of shelves simply because
+                you forget how to style them.
+              </p>
+            </article>
+
+            <article class="problem-card">
+              <span class="problem-stat">Zero</span>
+              <h3>Weather awareness</h3>
+              <p>
+                Dressing for sunny skies at 9 AM only to get caught in heavy rain or freezing office
+                AC by the afternoon.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Section -->
+      <section class="section" id="features" aria-labelledby="features-heading">
+        <div class="container">
+          <div class="section-intro">
+            <span class="section-label">Built for Real Closets</span>
+            <h2 id="features-heading">Everything your closet wishes it could do.</h2>
+            <p>
+              Five smart tools designed to help you organize what you own, dress faster, and love
+              your wardrobe again.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <!-- Feature 1 -->
+            <article class="feature-card feature-wide">
+              <div class="feature-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 84" class="feat-svg">
+                  <rect x="8" y="8" width="48" height="30" rx="8" fill="#F3ECE4" stroke="#D8CEC2" />
+                  <rect x="64" y="8" width="48" height="30" rx="8" fill="#F3ECE4" stroke="#D8CEC2" />
+                  <rect x="8" y="46" width="48" height="30" rx="8" fill="#F3ECE4" stroke="#D8CEC2" />
+                  <rect x="64" y="46" width="48" height="30" rx="8" fill="#FFF0EB" stroke="#D95D39" />
+                  <path d="M25 18h14l4 8H21z" fill="#171614" />
+                  <path d="M81 16h14v14H81z" rx="3" fill="#4B6B5A" />
+                  <circle cx="32" cy="61" r="7" fill="#D95D39" />
+                  <path d="M78 64c4-6 14-6 20 0" stroke="#171614" stroke-width="3" fill="none" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="feature-body">
+                <span class="feature-num">01</span>
+                <h3>Digital Wardrobe</h3>
+                <p>
+                  Snap or upload pictures of your clothes and organize them into clean categories—
+                  shirts, trousers, shoes, jackets, and accessories—searchable anytime from your
+                  phone.
+                </p>
+              </div>
+            </article>
+
+            <!-- Feature 2 -->
+            <article class="feature-card">
+              <div class="feature-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 84" class="feat-svg">
+                  <rect x="14" y="14" width="36" height="56" rx="8" fill="#171614" />
+                  <rect x="70" y="14" width="36" height="56" rx="8" fill="#FFF0EB" stroke="#D95D39" />
+                  <path d="M54 42h12" stroke="#D95D39" stroke-width="3" stroke-linecap="round" />
+                  <path d="M62 36l6 6-6 6" fill="none" stroke="#D95D39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="32" cy="34" r="7" fill="#FAF8F5" />
+                  <rect x="23" y="47" width="18" height="10" rx="3" fill="#D95D39" />
+                  <circle cx="88" cy="34" r="7" fill="#171614" />
+                  <rect x="79" y="47" width="18" height="10" rx="3" fill="#4B6B5A" />
+                </svg>
+              </div>
+              <span class="feature-num">02</span>
+              <h3>AI Outfit Generator</h3>
+              <p>
+                Automatically suggests fresh, balanced outfit combinations by matching colors,
+                fits, and formality using only clothes you already own.
+              </p>
+            </article>
+
+            <!-- Feature 3 -->
+            <article class="feature-card">
+              <div class="feature-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 84" class="feat-svg">
+                  <circle cx="42" cy="36" r="14" fill="#F59E0B" />
+                  <path
+                    d="M44 58h38a12 12 0 0 0 2-23.8A16 16 0 0 0 53 32a13 13 0 0 0-9 26z"
+                    fill="#E2E8F0"
+                    stroke="#94A3B8"
+                    stroke-width="2"
+                  />
+                  <path d="M56 66l-3 8M70 66l-3 8M84 66l-3 8" stroke="#3B82F6" stroke-width="2.5" stroke-linecap="round" />
+                </svg>
+              </div>
+              <span class="feature-num">03</span>
+              <h3>Weather-Based Suggestions</h3>
+              <p>
+                Checks local temperature, humidity, and rain forecasts so you get breathable cotton
+                picks on hot days and smart layers before storms roll in.
+              </p>
+            </article>
+
+            <!-- Feature 4 -->
+            <article class="feature-card">
+              <div class="feature-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 84" class="feat-svg">
+                  <rect x="18" y="14" width="84" height="58" rx="10" fill="#FAF8F5" stroke="#D8CEC2" stroke-width="2" />
+                  <rect x="18" y="14" width="84" height="16" rx="8" fill="#171614" />
+                  <rect x="30" y="40" width="16" height="10" rx="3" fill="#E2E8F0" />
+                  <rect x="52" y="40" width="16" height="10" rx="3" fill="#D95D39" />
+                  <rect x="74" y="40" width="16" height="10" rx="3" fill="#E2E8F0" />
+                  <rect x="30" y="55" width="16" height="10" rx="3" fill="#4B6B5A" />
+                  <rect x="52" y="55" width="16" height="10" rx="3" fill="#E2E8F0" />
+                </svg>
+              </div>
+              <span class="feature-num">04</span>
+              <h3>Outfit Calendar</h3>
+              <p>
+                Plan and save outfits for upcoming interviews, college fests, trips, and family
+                events so you never scramble or accidentally repeat looks.
+              </p>
+            </article>
+
+            <!-- Feature 5 -->
+            <article class="feature-card">
+              <div class="feature-illustration" aria-hidden="true">
+                <svg viewBox="0 0 120 84" class="feat-svg">
+                  <rect x="24" y="46" width="14" height="24" rx="4" fill="#CBD5E1" />
+                  <rect x="46" y="32" width="14" height="38" rx="4" fill="#4B6B5A" />
+                  <rect x="68" y="18" width="14" height="52" rx="4" fill="#D95D39" />
+                  <rect x="90" y="38" width="14" height="32" rx="4" fill="#171614" />
+                </svg>
+              </div>
+              <span class="feature-num">05</span>
+              <h3>Style Insights</h3>
+              <p>
+                Discover your favorite combinations, cost-per-wear, and most-used pieces—plus spot
+                unworn items waiting for a comeback.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section section-dark" id="how-it-works" aria-labelledby="how-heading">
+        <div class="container">
+          <div class="section-intro centered">
+            <span class="section-label">Simple 3-Step Flow</span>
+            <h2 id="how-heading">From messy closet to dressed in seconds.</h2>
+          </div>
+
+          <div class="steps-grid">
+            <article class="step-card">
+              <span class="step-number">1</span>
+              <h3>Upload clothes</h3>
+              <p>
+                Snap quick photos of your shirts, pants, shoes, and layers. OutfitOS tags colors
+                and categories automatically.
+              </p>
+            </article>
+
+            <div class="step-arrow" aria-hidden="true">→</div>
+
+            <article class="step-card">
+              <span class="step-number">2</span>
+              <h3>Generate outfits</h3>
+              <p>
+                Pick an occasion or let today's weather forecast drive tailored combinations from
+                your own wardrobe.
+              </p>
+            </article>
+
+            <div class="step-arrow" aria-hidden="true">→</div>
+
+            <article class="step-card">
+              <span class="step-number">3</span>
+              <h3>Get dressed</h3>
+              <p>
+                Lock in your look with one tap, log it to your Outfit Calendar, and step out in
+                seconds.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section class="section" id="pricing" aria-labelledby="pricing-heading">
+        <div class="container">
+          <div class="section-intro centered">
+            <span class="section-label">Simple Pricing</span>
+            <h2 id="pricing-heading">Start free. Upgrade when your style scales.</h2>
+            <p>Transparent student-friendly plans with zero hidden fees.</p>
+          </div>
+
+          <div class="pricing-grid">
+            <article class="price-card">
+              <div class="price-top">
+                <h3>Free</h3>
+                <p class="price-desc">Everything you need to digitize your daily wardrobe.</p>
+              </div>
+              <div class="price-amount">
+                <span class="currency">₹0</span>
+                <span class="period">/ forever</span>
+              </div>
+              <ul class="price-list">
+                <li>Digital wardrobe organization</li>
+                <li>Basic outfit combinations</li>
+                <li>Category filters (shirts, trousers, shoes &amp; accessories)</li>
+              </ul>
+              <button type="button" class="btn btn-outline full-btn open-waitlist-btn" data-plan="Free">
+                Start Free
+              </button>
+            </article>
+
+            <article class="price-card price-card-pro">
+              <span class="popular-badge">Most Popular</span>
+              <div class="price-top">
+                <h3>Pro</h3>
+                <p class="price-desc">Smart weather styling, planning, and deep closet analytics.</p>
+              </div>
+              <div class="price-amount">
+                <span class="currency">₹129</span>
+                <span class="period">/ month</span>
+              </div>
+              <ul class="price-list">
+                <li>Everything in Free</li>
+                <li>Advanced AI &amp; weather-based recommendations</li>
+                <li>Full Outfit Calendar for events &amp; trips</li>
+                <li>Style Insights &amp; most-worn analytics</li>
+              </ul>
+              <button type="button" class="btn btn-primary full-btn open-waitlist-btn" data-plan="Pro (₹129/month)">
+                Build My Wardrobe — Pro
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Testimonials Section -->
+      <section class="section section-tinted" id="testimonials" aria-labelledby="testimonials-heading">
+        <div class="container">
+          <div class="section-intro centered">
+            <span class="section-label">Sample Reviews (Fictional Early-Access Stories)</span>
+            <h2 id="testimonials-heading">What early wardrobes look like on OutfitOS.</h2>
+            <p>
+              Illustrative user stories demonstrating how different routines use OutfitOS every
+              morning.
+            </p>
+          </div>
+
+          <div class="testimonials-grid">
+            <article class="quote-card">
+              <p class="quote-text">
+                “I used to repeat the same two hoodies all week because I forgot what else I owned.
+                OutfitOS surfaced four shirts I hadn't worn in months.”
+              </p>
+              <div class="quote-author">
+                <div class="avatar" aria-hidden="true">AR</div>
+                <div>
+                  <strong>Aarav Rao</strong>
+                  <span>Engineering Student, Bengaluru</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="quote-card">
+              <p class="quote-text">
+                “Planning a 5-day conference trip used to take an hour of overpacking. With the
+                Outfit Calendar, I packed eight pieces that made twelve outfits.”
+              </p>
+              <div class="quote-author">
+                <div class="avatar" aria-hidden="true">MP</div>
+                <div>
+                  <strong>Meera Patel</strong>
+                  <span>Product Designer, Pune</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="quote-card">
+              <p class="quote-text">
+                “The weather-based picks saved me twice during monsoon week—no more ruined suede
+                sneakers when sudden rain is on the radar.”
+              </p>
+              <div class="quote-author">
+                <div class="avatar" aria-hidden="true">DK</div>
+                <div>
+                  <strong>Dev Kapoor</strong>
+                  <span>Marketing Analyst, Mumbai</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" id="footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <span class="brand-name">OutfitOS</span>
+          <p>
+            Stop wondering what to wear. Organize your closet once and get dressed effortlessly
+            every single day.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#problem">About</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="mailto:hello@outfit-os.example">Contact</a></li>
+            <li><a href="#footer" class="open-privacy-btn">Privacy</a></li>
+            <li><a href="#testimonials">Sample Reviews</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Social</h4>
+          <ul>
+            <li><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
+            <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            <li><a href="https://x.com" target="_blank" rel="noreferrer">X (Twitter)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© 2026 OutfitOS. Concept product landing page.</p>
+      </div>
+    </footer>
+
+    <!-- Interactive Early-Access Modal -->
+    <div class="modal-backdrop" id="waitlist-modal" hidden>
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+          ✕
+        </button>
+        <span class="section-label">Early Access Preview</span>
+        <h3 id="modal-title">Build Your Wardrobe on OutfitOS</h3>
+        <p class="modal-sub">
+          Selected plan: <strong id="modal-plan-name">Free</strong>. Drop your email below to
+          reserve early access (demo preview—no data is sent).
+        </p>
+
+        <form id="waitlist-form" class="modal-form">
+          <label for="waitlist-email">Email address</label>
+          <input
+            id="waitlist-email"
+            type="email"
+            required
+            placeholder="you@example.com"
+            autocomplete="email"
+          />
+          <button type="submit" class="btn btn-primary full-btn">Reserve My Spot</button>
+        </form>
+
+        <p id="waitlist-success" class="modal-success" role="status" hidden></p>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
