@@ -65,9 +65,3 @@ AscentLabs_PitchIt/
 └── README.md     # Product overview, run instructions, and sample output
 ```
 
-## Deploying to GitHub Pages
-
-1. Push this folder to a public GitHub repository named **`AscentLabs_PitchIt`**.
-2. Open **Settings → Pages → Build and deployment**.
-3. Choose **Deploy from a branch**, select **`main`** and **`/ (root)`**, and click **Save**.
-4. Test the live URL in a private window and on your phone to check mobile layout and scrolling.
