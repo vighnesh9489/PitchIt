@@ -54,7 +54,6 @@ Free (₹0 / forever)                |  Pro (₹129 / month) [Most Popular]
                                    |  - Outfit Calendar & Style Insights
 ```
 
-> **Tip before submitting:** Once deployed, add screenshots from laptop and phone views (e.g., `screenshot.png`) and embed them here with `![OutfitOS Landing Page](screenshot.png)`.
 
 ## Project Structure
 
